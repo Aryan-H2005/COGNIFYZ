@@ -1,27 +1,74 @@
-/* styles.css */
+/* Base styles for all screen sizes */
 body {
     font-family: Arial, sans-serif;
-    text-align: center;
     margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #333;
+    color: white;
     padding: 20px;
+    text-align: center;
 }
 
 .container {
-    width: 90%;
-    margin: 0 auto;
+    display: flex;
+    /* Use flexbox for layout */
+    flex-wrap: wrap;
+    /* Allow wrapping on small screens */
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 15px;
 }
 
-/* Adjust layout for screens smaller than 600px */
-@media (max-width: 600px) {
+.sidebar {
+    flex: 1;
+    /* Takes up 1 part of the space */
+    background-color: #f4f4f4;
+    padding: 20px;
+    min-width: 250px;
+    /* Minimum width to avoid squishing */
+}
+
+.main-content {
+    flex: 3;
+    /* Takes up 3 parts of the space */
+    padding: 20px;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Media Query for screens smaller than 768px (e.g., tablets and mobiles) [cite: 72] */
+@media (max-width: 768px) {
     .container {
-        padding: 10px;
+        flex-direction: column;
+        /* Stacks items vertically on smaller screens [cite: 73] */
     }
 
-    h1 {
-        font-size: 24px;
+    .sidebar {
+        min-width: 100%;
+        /* Sidebar takes full width [cite: 73] */
+        order: -1;
+        /* Place sidebar above main content */
     }
 
-    p {
-        font-size: 14px;
+    .main-content {
+        flex: 1;
+        /* Main content takes full width */
+    }
+
+    footer {
+        position: static;
+        /* Remove fixed position on mobile */
     }
 }

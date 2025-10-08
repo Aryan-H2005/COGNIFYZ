@@ -1,13 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <title>Interactive Button</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Basic styling for visibility */
+        body {
+            font-family: Arial, sans-serif;
+            transition: background-color 0.5s;
+            /* Smooth transition for color change */
+            text-align: center;
+            padding: 50px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body>
-    <h1>Click the button below!</h1>
-    <button id="colorChangeBtn">Change Background Color</button>
+    <h1>Interactive Button Demo</h1>
+    <button id="colorChangeButton">Click to Change Background Color</button>
+
+    <p>Click the button to change the background color of this page.</p>
 
     <script src="script.js"></script>
 </body>

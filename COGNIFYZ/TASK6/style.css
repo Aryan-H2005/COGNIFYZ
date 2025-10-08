@@ -1,20 +1,24 @@
-/* styles.css */
+/* 2. Style the form using CSS in styles.css. [cite: 99] */
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+    background-color: #f4f7f6;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    height: 100vh;
-    margin: 0;
+    padding: 20px;
 }
 
-.form-container {
-    background-color: white;
+h1 {
+    color: #333;
+}
+
+#contactForm {
+    background: white;
     padding: 30px;
     border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px;
 }
 
 .form-group {
@@ -25,36 +29,49 @@ label {
     display: block;
     margin-bottom: 5px;
     font-weight: bold;
+    color: #555;
 }
 
-input {
+input[type="text"],
+input[type="email"],
+textarea {
     width: 100%;
-    padding: 8px;
-    box-sizing: border-box;
+    padding: 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
+    box-sizing: border-box;
+    /* Include padding and border in the element's total width and height */
+    font-size: 16px;
 }
 
-.error-message {
-    color: red;
-    font-size: 12px;
-    display: none;
+textarea {
+    resize: vertical;
 }
 
-input:invalid:not(:placeholder-shown) {
-    border-color: red;
-}
-
-input:invalid:not(:placeholder-shown)+.error-message {
-    display: block;
-}
-
-button {
+button[type="submit"] {
     background-color: #007bff;
     color: white;
-    padding: 10px;
+    padding: 10px 15px;
     border: none;
     border-radius: 4px;
     cursor: pointer;
-    width: 100%;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Validation error styling [cite: 101] */
+.error-message {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+/* Optional: style input border on error */
+input.invalid,
+textarea.invalid {
+    border-color: red !important;
 }
